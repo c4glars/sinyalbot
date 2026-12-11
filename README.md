@@ -1,6 +1,6 @@
 # Signalbot 📈
 
-![Built with AI](https://img.shields.io/badge/built%20with-AI%20(vibe%20coding)-8a2be2) ![Python](https://img.shields.io/badge/python-3.14-3776ab) ![Tests](https://img.shields.io/badge/tests-273%20passing-brightgreen) ![License](https://img.shields.io/badge/license-all%20rights%20reserved-red)
+![Built with AI](https://img.shields.io/badge/built%20with-AI%20(vibe%20coding)-8a2be2) ![Python](https://img.shields.io/badge/python-3.14-3776ab) ![Tests](https://img.shields.io/badge/tests-313%20passing-brightgreen) ![License](https://img.shields.io/badge/license-all%20rights%20reserved-red)
 
 🇬🇧 English · 🇹🇷 [Türkçe](README.tr.md)
 
@@ -20,6 +20,9 @@
 - **Plain-language message:** what happened, what to do (buy at next open, *don't* buy if it opens below the stop level), where to cut the loss, how long to hold, and why to be careful (market filter, upcoming central bank / inflation / FOMC / CPI dates).
 - **Market filter:** a distribution-day and 200-day trend check on the index decides the colour: 🟢 strong, 🟡 opportunity, 🟠 careful.
 - **Position tracking:** `/aldim` (I bought) registers a position; the bot then watches stop, 50-day average, time limit, market regime and target, and sends one consolidated 🔴 EXIT message.
+- **Hard-to-miss alerts:** buy, exit and take-profit messages open with a 🚨 banner, ring the phone and are pinned to the top of the chat. Briefings, news and AI comments arrive silently. A pin is removed when the position is closed (`/sattim`), or when the rule's holding period ends if the signal was not taken.
+- **Catch-up scan:** if the computer was asleep at the close, the missed trading days (up to 5) are scanned on wake-up and late signals are clearly marked ⏰.
+- **Market hours:** `/saat` shows whether the exchange is open, time to the next open or close (with Turkish time for NASDAQ) and upcoming holidays and half days.
 - **Live disclosures:** SEC 8-K (NASDAQ) and KAP (Borsa Istanbul) announcements mapped to the same event types, plus news feeds, a morning briefing and a weekly scorecard of how past signals did.
 - **AI commentary layer ("code decides, Claude explains"):** the bot drops jobs in a mailbox folder; a scheduled Claude desktop task writes short comments (signal context, daily watch-list, on-demand technical read via `/yorum`), which the bot forwards to Telegram. If the AI quota runs out, only comments are delayed; signals keep flowing.
 - **Desktop control panel** with an ON/OFF switch per market and source health.
@@ -38,7 +41,7 @@
 - **Stack:** Python, pandas/numpy, matplotlib, Yahoo prices, SEC EDGAR, KAP, RSS, Telegram Bot API, tkinter. Shared `core` + one adapter per market.
 - **Process:** brainstorm → written design → plan → test-first implementation, with independent AI code reviews and a final end-to-end audit that replays real historical signals (entry message → position → exit alert).
 - **Lessons that shaped it:** survivorship bias in the stock list, small samples (so rules are labelled "proven with caveats"), rate limits on KAP, and cache freshness for live signals.
-- **273 automated tests**; secrets live only in git-ignored `.env` files.
+- **313 automated tests**; secrets live only in git-ignored `.env` files.
 
 ## Status
 
